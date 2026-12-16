@@ -1,13 +1,22 @@
-# API de Tarefas com Interface Gráfica
+# ✅ API de Tarefas com Interface Gráfica
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-22272E?style=for-the-badge&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![CustomTkinter](https://img.shields.io/badge/CustomTkinter-527866?style=for-the-badge)
+
+## 📋 Sobre o projeto
 
 API REST completa para gerenciamento de tarefas usando **Flask**, **SQLite** e interface gráfica com **CustomTkinter**.
 
-## Tecnologias
+## 🛠️ Tecnologias
+
 - **Backend**: Python 3, Flask, SQLite
 - **Frontend**: CustomTkinter (interface gráfica moderna)
 - **Comunicação**: Requests para integração API-GUI
 
-## Estrutura do Projeto
+## 🗂️ Estrutura do projeto
+
 - `main.py`: API Flask com endpoints REST
 - `banco.py`: Conexão e criação do banco SQLite
 - `gui_tarefas.py`: Interface gráfica para gerenciamento de tarefas
@@ -16,6 +25,7 @@ API REST completa para gerenciamento de tarefas usando **Flask**, **SQLite** e i
 - `requirements.txt`: Dependências do projeto
 
 ## Modelo de Dados
+
 Tabela `tarefas`:
 - `id` (INTEGER, PK, AUTOINCREMENT)
 - `titulo` (TEXT, obrigatório)
@@ -23,7 +33,7 @@ Tabela `tarefas`:
 - `dia_semana` (TEXT, obrigatório)
 - `concluida` (INTEGER, padrão `0` - 0=não, 1=sim)
 
-## Como Executar
+## 🚀 Como executar
 
 ### 1. Preparação
 ```bash
@@ -52,7 +62,7 @@ A API inicia em `http://127.0.0.1:5000` (modo debug ativado).
 python gui_tarefas.py
 ```
 
-## Funcionalidades
+## ✨ Funcionalidades
 
 ### API REST Endpoints
 
@@ -72,11 +82,11 @@ python gui_tarefas.py
 #### 4. Atualizar Tarefa
 - **PUT** `/tarefas/<id>`
 - Body JSON com campos a atualizar
-- Requer ID na URL
+- Requer ID na URL. A solicitação sem ID retorna uma mensagem de orientação.
 
 #### 5. Deletar Tarefa
 - **DELETE** `/tarefas/<id>`
-- Remove tarefa pelo ID
+- Remove tarefa pelo ID. A solicitação sem ID retorna uma mensagem de orientação.
 
 ### Interface Gráfica (GUI)
 
@@ -148,7 +158,7 @@ curl -X DELETE http://127.0.0.1:5000/tarefas/1
    - Inserir ID da tarefa
    - Clicar "Deletar Tarefa"
 
-## Testes Automatizados
+## 🧪 Testes Automatizados
 
 Execute testes da API:
 ```bash
@@ -175,14 +185,14 @@ O script testa automaticamente:
 - ID inválido → Alerta popup
 - Erros da API → Mensagem clara na interface
 
-## Observações Técnicas
+## 📌 Observações Técnicas
 
 - **Banco de dados**: SQLite com autoincrement (IDs não são reutilizados após deleção)
 - **Threading**: GUI usa threads para não bloquear interface durante requisições
 - **Validação**: Tanto API quanto GUI validam dados antes de enviar
 - **Debug**: API roda em modo debug para desenvolvimento
 
-## Melhorias Futuras
+## 🔮 Melhorias Futuras
 
 - Autenticação de usuários
 - Categorias de tarefas
@@ -191,142 +201,10 @@ O script testa automaticamente:
 - Deploy em produção
 - Testes unitários completos
 
----
+## 👨‍💻 Desenvolvedor
 
-**Desenvolvido com ❤️ para aprendizado e demonstração de APIs REST com interface gráfica.**
-{
-  "mensagem": "Tarefa criada com sucesso!"
-}
-```
+**Cleverson dos Passos**
 
-### 4. Atualizar tarefa
-- **PUT** `/tarefas/<id>`
-
-Body JSON:
-
-```json
-{
-  "titulo": "Estudar Flask avançado",
-  "tempo_gasto": 90,
-  "dia_semana": "terça",
-  "concluida": 1
-}
-```
-
-Resposta:
-
-```json
-{
-  "mensagem": "Tarefa atualizada com sucesso!"
-}
-```
-
-Se o `id` não for informado na URL (`PUT /tarefas`), resposta:
-
-```json
-{
-  "mensagem": "Informe o ID na URL para atualizar. Exemplo: /tarefas/1"
-}
-```
-
-### 5. Deletar tarefa
-- **DELETE** `/tarefas/<id>`
-
-Resposta:
-
-```json
-{
-  "mensagem": "Tarefa deletada com sucesso!"
-}
-```
-
-Se o `id` não for informado na URL (`DELETE /tarefas`), resposta:
-
-```json
-{
-  "mensagem": "Informe o ID na URL para deletar. Exemplo: /tarefas/1"
-}
-```
-
-## Exemplos com cURL
-
-Criar tarefa:
-
-```bash
-curl -X POST http://127.0.0.1:5000/tarefas \
-  -H "Content-Type: application/json" \
-  -d '{"titulo":"Ler documentação","tempo_gasto":30,"dia_semana":"quarta","concluida":0}'
-```
-
-Listar tarefas:
-
-```bash
-curl http://127.0.0.1:5000/tarefas
-```
-
-Ver instruções na rota principal:
-
-```bash
-curl http://127.0.0.1:5000/
-```
-
-Atualizar tarefa (id 1):
-
-```bash
-curl -X PUT http://127.0.0.1:5000/tarefas/1 \
-  -H "Content-Type: application/json" \
-  -d '{"titulo":"Ler documentação Flask","tempo_gasto":45,"dia_semana":"quarta","concluida":1}'
-```
-
-Deletar tarefa (id 1):
-
-```bash
-curl -X DELETE http://127.0.0.1:5000/tarefas/1
-```
-
-## Testes Automatizados
-
-Execute testes da API:
-```bash
-python test_api.py
-```
-
-O script testa automaticamente:
-- Criação de tarefa
-- Listagem de tarefas
-- Atualização de tarefa
-- Deleção de tarefa
-- Verificação final
-
-## Tratamento de Erros
-
-### API:
-- Campos obrigatórios não preenchidos → 400 Bad Request
-- ID não encontrado → 404 Not Found
-- Lista vazia → 404 com mensagem personalizada
-
-### GUI:
-- Campos vazios → Alerta popup
-- Tempo não numérico → Alerta popup
-- ID inválido → Alerta popup
-- Erros da API → Mensagem clara na interface
-
-## Observações Técnicas
-
-- **Banco de dados**: SQLite com autoincrement (IDs não são reutilizados após deleção)
-- **Threading**: GUI usa threads para não bloquear interface durante requisições
-- **Validação**: Tanto API quanto GUI validam dados antes de enviar
-- **Debug**: API roda em modo debug para desenvolvimento
-
-## Melhorias Futuras
-
-- Autenticação de usuários
-- Categorias de tarefas
-- Filtros e busca avançada
-- Interface responsiva
-- Deploy em produção
-- Testes unitários completos
-
----
-
-**Desenvolvido com ❤️ para aprendizado e demonstração de APIs REST com interface gráfica.**
+[![GitHub](https://img.shields.io/badge/GitHub-Cleverson10C-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cleverson10C)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-www.cleversondev.com.br-0F766E?style=for-the-badge)](https://www.cleversondev.com.br/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Cleverson%20dos%20Passos-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/cleverson-dos-passos/)
