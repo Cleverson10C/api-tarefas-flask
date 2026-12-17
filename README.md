@@ -7,7 +7,16 @@
 
 ## 📋 Sobre o projeto
 
-API REST completa para gerenciamento de tarefas usando **Flask**, **SQLite** e interface gráfica com **CustomTkinter**.
+A **API de Tarefas com Interface Gráfica** permite registrar atividades, acompanhar quanto tempo foi gasto e marcar o que já foi concluído.
+
+### Como funciona na prática
+
+1. Cadastre uma tarefa com título, tempo em minutos, dia da semana e situação. Consulte a lista e use o identificador da tarefa para editar ou excluir o registro.
+2. As operações podem ser feitas na interface desktop ou por requisições diretas à API. A interface exibe a resposta de cada operação.
+
+### Como o projeto é construído
+
+O Flask fornece as rotas REST, o SQLite guarda os registros e a interface CustomTkinter usa Requests para conversar com o servidor.
 
 ## 🛠️ Tecnologias
 
