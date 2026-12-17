@@ -26,12 +26,16 @@ O Flask fornece as rotas REST, o SQLite guarda os registros e a interface Custom
 
 ## 🗂️ Estrutura do projeto
 
-- `main.py`: API Flask com endpoints REST
-- `banco.py`: Conexão e criação do banco SQLite
-- `gui_tarefas.py`: Interface gráfica para gerenciamento de tarefas
-- `test_api.py`: Script de teste automatizado da API
-- `tarefas.db`: Banco SQLite gerado localmente
-- `requirements.txt`: Dependências do projeto
+```text
+api-tarefas-flask/
+├── main.py           # API Flask para cadastrar, listar, editar e excluir tarefas
+├── banco.py          # Conexão com SQLite e criação da tabela de tarefas
+├── gui_tarefas.py    # Interface desktop para usar a API
+├── tarefas.db        # Banco SQLite gerado localmente
+├── requirements.txt  # Dependências da API e da interface
+├── .gitignore        # Arquivos locais ignorados pelo Git
+└── README.md         # Documentação do projeto
+```
 
 ## Modelo de Dados
 
