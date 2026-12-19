@@ -1,16 +1,20 @@
 from flask import Flask, jsonify, request
+from flask.json.provider import DefaultJSONProvider
 from banco import criar_tabela, inicializar_banco
 
 # Criando a aplicação Flask e inicializando o banco de dados
 app = Flask(__name__)
-app.json.sort_keys = False
+
+if isinstance(app.json, DefaultJSONProvider):
+    app.json.sort_keys = False
+
 criar_tabela()
 
 # Rotas home da API
 @app.route("/")
 def home():
     return jsonify({
-        "mensagem": "Bem-vindo à API de Tarefas!",
+        "message": "Bem-vindo à API de Tarefas!",
         "como_criar_tarefa": {
             "metodo": "POST",
             "endpoint": "/tarefas",
@@ -48,7 +52,7 @@ def listar_tarefas():
     finally:
         conexao.close()
         if not tarefas:
-            return jsonify({"mensagem": "Nenhuma tarefa encontrada."}), 404
+            return jsonify({"message": "Nenhuma tarefa encontrada."}), 404
         return jsonify(tarefas)
 
 # @app.route("/tarefas/<int:id>", methods=["POST"])       
@@ -62,7 +66,7 @@ def criar_tarefa():
                        (dados["titulo"], dados["tempo_gasto"], dados["dia_semana"], dados["concluida"]))
         conexao.commit()
         tarefa_id = cursor.lastrowid
-        return jsonify({"mensagem": "Tarefa criada com sucesso!", "id": tarefa_id}), 201
+        return jsonify({"message": "Tarefa criada com sucesso!", "id": tarefa_id}), 201
     finally:
         conexao.close()
 
@@ -74,19 +78,19 @@ def atualizar_tarefa(id):
         cursor = conexao.cursor()
         dados = request.get_json(silent=True)
         if not dados:
-            return jsonify({"mensagem": "Envie um JSON válido no corpo da requisição"}), 400
+            return jsonify({"message": "Envie um JSON válido no corpo da requisição"}), 400
         cursor.execute(
             "UPDATE tarefas SET titulo = ?, tempo_gasto = ?, dia_semana = ?, concluida = ? WHERE id = ?",
             (dados["titulo"], dados["tempo_gasto"], dados["dia_semana"], dados["concluida"], id)
             )
         conexao.commit()
-        return jsonify({"mensagem": "Tarefa atualizada com sucesso!"})
+        return jsonify({"message": "Tarefa atualizada com sucesso!"})
     finally:
         conexao.close()
 
 # @app.route("/tarefas", methods=["PUT"])
 def atualizar_tarefa_sem_id():
-    return jsonify({"mensagem": "Informe o ID na URL para atualizar. Exemplo: /tarefas/1"}), 400
+    return jsonify({"message": "Informe o ID na URL para atualizar. Exemplo: /tarefas/1"}), 400
 
 # @app.route("/tarefas", methods=["DELETE"])    
 @app.route("/tarefas/<int:id>", methods=["DELETE"])
@@ -96,14 +100,14 @@ def deletar_tarefa(id):
         cursor = conexao.cursor()
         cursor.execute("DELETE FROM tarefas WHERE id = ?", (id,))
         conexao.commit()
-        return jsonify({"mensagem": "Tarefa deletada com sucesso!"})
+        return jsonify({"message": "Tarefa deletada com sucesso!"})
     finally:
         conexao.close()
 
 # @app.route("/tarefas", methods=["DELETE"])
 @app.route("/tarefas/", methods=["DELETE"])
 def deletar_tarefa_sem_id():
-    return jsonify({"mensagem": "Informe o ID na URL para deletar. Exemplo: /tarefas/1"}), 400
-    
+    return jsonify({"message": "Informe o ID na URL para deletar. Exemplo: /tarefas/1"}), 400
+
 if __name__ == "__main__":
     app.run(debug=True)
